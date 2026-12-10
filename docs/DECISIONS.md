@@ -31,6 +31,9 @@
 | B-23 | **Back-up van database én bestanden** (FP-workflow + storage-export) | Voorgesteld | Documenten zijn hier blijvend, anders dan in FP |
 | B-25 | **Verhuisplanning als vaste fase "Verhuizing" in hetzelfde project** met verhuis-startset en deadlines relatief aan de doelverhuisdatum; geen apart project of aparte module | Besloten (PO, 10-12-2026) | Afbouwketen en verhuistaken bepalen samen de verhuisdatum; geen extra navigatie |
 | B-24 | **Geen opgeslagen AI-gesprekken** standaard (zie O7) | Voorgesteld | Privacy, eenvoud |
+| B-26 | **Eigen tijdlijn i.p.v. SVAR React Gantt** (vervangt de spike-keuze in B-13; "engine rekent, component toont" blijft) | Voorgesteld (Fase 1, wacht op PO) | Spike 10-12-2026: SVAR werkt met React 19/Next 16 en slepen is te onderscheppen, maar heeft geen Nederlandse vertaling, laadt lettertypen van `cdn.svar.dev` (botst met onze CSP), rekent in JS-`Date`, toont duur in kalenderdagen, is op 390 px onbruikbaar en voegt ± 37 kB gzip + 16 pakketten toe. De eigen tijdlijn (± 350 regels) doet slepen → impactvoorbeeld, toetsenbord, fasekleuren, vrije dagen, doelverhuisdatum en mobiel horizontaal scrollen zonder extra dependency |
+| B-27 | **Engine-details:** vertraging op automatische activiteit = `niet_eerder_dan`; zelf een datum kiezen maakt een automatische activiteit handmatig; wachten in werkdagen telt vanaf de eerste werkdag na het eind; "Kan starten" niet voor levering, mijlpaal en wachttijd | Voorgesteld (Fase 1) | Uitvoering van SCHEDULING_ENGINE §4 |
+| B-28 | **Next.js 16.5.1** i.p.v. 16.4.4 | Uitgevoerd (Fase 1) | `npm audit`: 7 beveiligingsadviezen voor 16.0.0–16.4.4 |
 
 ## 2. Aannames
 
@@ -71,6 +74,7 @@ Vanaf Fase 2: Supabase-project (Frankfurt) volgens O2; Vercel-project gekoppeld 
 ## 5. Log
 
 - 10-12-2026 — Fase 0 opgeleverd (Claude): onderzoek, ontwerp en 16 documenten. Wacht op review PO.
-- 10-12-2026 — **PO keurt Fase 0 goed** ("Verder prima"), met toevoeging verhuisplanning (B-25). Alle besluiten B-01 t/m B-24 gelden als Besloten tenzij later vervangen. O3: privé repo `home-planner` akkoord; aanmaken door PO (kan niet vanuit de Claude-sessie).
+- 10-12-2026 — **PO keurt Fase 0 goed** ("Verder prima"), met toevoeging verhuisplanning (B-25). Alle besluiten B-01 t/m B-24 gelden als Besloten tenzij later vervangen. O3: privé repo `home-planner` akkoord; aangemaakt door de PO.
 - 10-12-2026 — PO akkoord op O4 (inkoop/keuzes vóór AI). Verhuisketen (wat bepaalt de verhuisprognose) toegevoegd aan Release 1 (C12).
+- 10-12-2026 — Fase 1 (klikbaar prototype) opgeleverd op branch `feat/fase-1-prototype`; wacht op test en akkoord PO. Gantt-spike afgerond (B-26).
 - 10-12-2026 — PO beantwoordt O1 (oplevering al geweest → opleverpunten in Fase 6) en O2 (PO regelt Supabase zelf).
