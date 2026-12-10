@@ -165,7 +165,8 @@ Idempotentie: elke toepassing heeft een client-gegenereerde `wijziging_id` (uniq
 | Frappe Gantt | MIT | 1.2.2 (25-02-2026) | Matig | Pijlen; bewerken beperkt | Ja | Nee | Matig | Vanilla JS, minder passend in React |
 | gantt-task-react | MIT | 0.3.9 (07-2022) | **Niet onderhouden** | Ja | Ja | Nee | Matig | Uitsluiten |
 | react-modern-gantt | MIT | 0.9.0 (05-2026) | Jong, kleine gebruikersbasis | Beperkt | Ja | Nee | ? | Te jong |
-| DHTMLX Gantt | GPL / commercieel | 10.1 (12-2026) | Actief | Ja | Ja | Ja | Redelijk | GPL ongewenst, commercieel te duur |
+| DHTMLX Gantt (`dhtmlx-gantt`) | **MIT** (Standard); PRO commercieel | 10.1.1 (02-12-2026) | Actief | Ja | Ja | Alleen PRO | Redelijk | Correctie 10-12-2026: Standard is MIT, niet GPL. Wel ± 278 kB gzip en eigen DOM buiten React |
+| vis-timeline | Apache-2.0 of MIT | 8.6.0 (06-12-2026) | Actief | Nee (geen afhankelijkheidspijlen) | Ja | Nee | Redelijk | Tijdlijn, geen Gantt |
 | Bryntum Gantt | Commercieel | 7.3.8 | Actief | Ja | Ja | Ja | Redelijk | Te duur |
 | Eigen tijdlijn | n.v.t. | — | Wij | Zelf | Zelf | Onze engine | Zelf ontworpen | Terugval |
 
