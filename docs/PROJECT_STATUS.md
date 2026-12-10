@@ -1,7 +1,7 @@
 # Projectstatus
 
 **Bijgewerkt:** 10-12-2026
-**Huidige fase:** Fase 1 — Klikbaar prototype: **opgeleverd, wacht op test en akkoord van de PO.** Branch `feat/fase-1-prototype`.
+**Huidige fase:** Fase 1 — Klikbaar prototype: **goedgekeurd door de PO (10-12-2026).** Plan Fase 2 ligt ter goedkeuring: [fase-2/PLAN.md](fase-2/PLAN.md).
 **Vorige fase:** Fase 0 — Discovery en ontwerp, goedgekeurd 10-12-2026 (met verhuisplanning, B-25).
 
 ## Fase 1 — wat er staat
@@ -29,9 +29,9 @@ O5 tabbalk (Ruimtes of Agenda; na de test) · O6 inlogmail · O7 AI-gesprekken b
 
 ## Aanbevolen volgende acties
 
-1. PO en partner testen het prototype op telefoon en laptop (zie README "Starten"), met de vragen uit UX_CONCEPT §6.
-2. PO besluit over O5 (B-26 eigen tijdlijn is besloten).
-3. Daarna Fase 2-plan: Supabase-project (PO, O2), accounts, RLS en de eerste echte tabellen.
+1. PO keurt het Fase 2-plan goed en regelt Supabase, Vercel en de inlogmail (PLAN §6).
+2. PR 1 samenvoegen naar `main`.
+3. Optioneel: het prototype op telefoon testen en O5 beslissen.
 
 ## Locatie documenten
 

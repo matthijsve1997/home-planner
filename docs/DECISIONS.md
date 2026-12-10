@@ -76,6 +76,7 @@ Vanaf Fase 2: Supabase-project (Frankfurt) volgens O2; Vercel-project gekoppeld 
 - 10-12-2026 — Fase 0 opgeleverd (Claude): onderzoek, ontwerp en 16 documenten. Wacht op review PO.
 - 10-12-2026 — **PO keurt Fase 0 goed** ("Verder prima"), met toevoeging verhuisplanning (B-25). Alle besluiten B-01 t/m B-24 gelden als Besloten tenzij later vervangen. O3: privé repo `home-planner` akkoord; aangemaakt door de PO.
 - 10-12-2026 — PO akkoord op O4 (inkoop/keuzes vóór AI). Verhuisketen (wat bepaalt de verhuisprognose) toegevoegd aan Release 1 (C12).
+- 10-12-2026 — **PO keurt Fase 1 goed** ("Akkoord"). Plan Fase 2 voorgelegd in [fase-2/PLAN.md](fase-2/PLAN.md).
 - 10-12-2026 — PO akkoord op B-26: eigen tijdlijn houden. DHTMLX Gantt (Standard, MIT) eventueel later als spike van maximaal een halve dag, als balken verbinden of eind uitrekken op desktop nodig blijkt.
 - 10-12-2026 — Fase 1 (klikbaar prototype) opgeleverd op branch `feat/fase-1-prototype`; wacht op test en akkoord PO. Gantt-spike afgerond (B-26).
 - 10-12-2026 — PO beantwoordt O1 (oplevering al geweest → opleverpunten in Fase 6) en O2 (PO regelt Supabase zelf).
