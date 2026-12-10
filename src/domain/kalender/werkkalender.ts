@@ -1,4 +1,3 @@
-import { Temporal } from "../tijd";
 import { holidaysOfYear } from "./feestdagen";
 
 /**
@@ -32,8 +31,6 @@ export type Werkkalender = {
   vrijeDagNaam(datum: IsoDatum): string | null;
 };
 
-const pd = (d: IsoDatum) => Temporal.PlainDate.from(d);
-
 export function maakWerkkalender(instellingen: Kalenderinstellingen = STANDAARD_KALENDER): Werkkalender {
   const werkdagen = new Set(instellingen.werkdagen);
   const feestdagenPerJaar = new Map<number, Map<IsoDatum, string>>();
@@ -66,7 +63,7 @@ export function maakWerkkalender(instellingen: Kalenderinstellingen = STANDAARD_
   function isWerkdag(datum: IsoDatum): boolean {
     let uitkomst = cache.get(datum);
     if (uitkomst === undefined) {
-      uitkomst = werkdagen.has(pd(datum).dayOfWeek) && vrijeDagNaam(datum) === null;
+      uitkomst = werkdagen.has(weekdag(datum)) && vrijeDagNaam(datum) === null;
       cache.set(datum, uitkomst);
     }
     return uitkomst;
@@ -75,12 +72,49 @@ export function maakWerkkalender(instellingen: Kalenderinstellingen = STANDAARD_
   return { isWerkdag, vrijeDagNaam };
 }
 
+/*
+ * De engine telt duizenden keren een dag op. Temporal-objecten aanmaken is daarvoor
+ * te traag (CI-runners), dus hier rekenen we met dagnummers sinds 1970-01-01 in de
+ * proleptische Gregoriaanse kalender (algoritme van H. Hinnant). Geen `Date`, geen tijdzones.
+ */
+export function dagnummer(datum: IsoDatum): number {
+  let j = Number(datum.slice(0, 4));
+  const m = Number(datum.slice(5, 7));
+  const d = Number(datum.slice(8, 10));
+  j -= m <= 2 ? 1 : 0;
+  const era = Math.floor(j / 400);
+  const jvE = j - era * 400;
+  const dvJ = Math.floor((153 * (m + (m > 2 ? -3 : 9)) + 2) / 5) + d - 1;
+  const dvE = jvE * 365 + Math.floor(jvE / 4) - Math.floor(jvE / 100) + dvJ;
+  return era * 146097 + dvE - 719468;
+}
+
+export function uitDagnummer(n: number): IsoDatum {
+  const z = n + 719468;
+  const era = Math.floor(z / 146097);
+  const dvE = z - era * 146097;
+  const jvE = Math.floor(
+    (dvE - Math.floor(dvE / 1460) + Math.floor(dvE / 36524) - Math.floor(dvE / 146096)) / 365,
+  );
+  const dvJ = dvE - (365 * jvE + Math.floor(jvE / 4) - Math.floor(jvE / 100));
+  const mp = Math.floor((5 * dvJ + 2) / 153);
+  const d = dvJ - Math.floor((153 * mp + 2) / 5) + 1;
+  const m = mp < 10 ? mp + 3 : mp - 9;
+  const j = jvE + era * 400 + (m <= 2 ? 1 : 0);
+  return `${String(j).padStart(4, "0")}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+}
+
+/** ISO-weekdag: 1 = maandag … 7 = zondag (1970-01-01 was een donderdag). */
+export function weekdag(datum: IsoDatum): number {
+  return ((((dagnummer(datum) + 3) % 7) + 7) % 7) + 1;
+}
+
 export function plusDagen(datum: IsoDatum, dagen: number): IsoDatum {
-  return pd(datum).add({ days: dagen }).toString();
+  return dagen === 0 ? datum : uitDagnummer(dagnummer(datum) + dagen);
 }
 
 export function verschilInDagen(van: IsoDatum, tot: IsoDatum): number {
-  return pd(van).until(pd(tot), { largestUnit: "days" }).days;
+  return dagnummer(tot) - dagnummer(van);
 }
 
 /** De datum zelf als het een werkdag is, anders de eerstvolgende werkdag. */

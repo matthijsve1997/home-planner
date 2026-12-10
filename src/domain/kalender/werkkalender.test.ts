@@ -46,3 +46,20 @@ describe("werkkalender", () => {
     expect(aantalWerkdagen(kal, "2027-12-20", "2028-01-07")).toBe(15);
   });
 });
+
+describe("dagrekenen zonder Temporal", () => {
+  it("komt overeen met Temporal over vier eeuwen, inclusief schrikkeljaren", async () => {
+    const { Temporal } = await import("../tijd");
+    const { dagnummer, plusDagen, uitDagnummer, weekdag } = await import("./werkkalender");
+    let d = Temporal.PlainDate.from("1900-01-01");
+    for (let i = 0; i < 146097 + 400; i += 37) {
+      const iso = d.toString();
+      expect(uitDagnummer(dagnummer(iso))).toBe(iso);
+      expect(weekdag(iso)).toBe(d.dayOfWeek);
+      expect(plusDagen(iso, 37)).toBe(d.add({ days: 37 }).toString());
+      d = d.add({ days: 37 });
+    }
+    expect(plusDagen("2028-02-28", 1)).toBe("2028-02-29");
+    expect(plusDagen("2100-02-28", 1)).toBe("2100-03-01");
+  });
+});

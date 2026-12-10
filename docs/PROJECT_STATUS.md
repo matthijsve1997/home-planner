@@ -13,7 +13,7 @@
 
 ## Testresultaten (10-12-2026)
 
-- `npm run check`: lint, typecheck en 59 unit-tests groen, waaronder het stukadoorvoorbeeld (precies de keten verschuift, "Tuin bestraten" niet), vaste vloerlegger → conflict, property-test (300 willekeurige grafen: niets buiten het impactgebied verschuift, nooit naar voren, vast nooit), en prestatie: 500 activiteiten / 1.000 afhankelijkheden in ± 22 ms (eis < 50 ms).
+- `npm run check`: lint, typecheck en 60 unit-tests groen, waaronder het stukadoorvoorbeeld (precies de keten verschuift, "Tuin bestraten" niet), vaste vloerlegger → conflict, property-test (300 willekeurige grafen: niets buiten het impactgebied verschuift, nooit naar voren, vast nooit), en prestatie: 500 activiteiten / 1.000 afhankelijkheden in ± 5 ms (eis < 50 ms; CI-runner haalde met Temporal 74 ms, daarom rekent de werkkalender nu met dagnummers).
 - `npm run test:e2e`: 22 tests groen op mobiel (390 × 844) en desktop (1440 × 900): alle schermen zonder horizontaal scrollen en zonder consolefouten; uitloop → impactvoorbeeld → annuleren/toepassen; assistent-voorstel afwijzen wijzigt niets; "Waarom?"-keten.
 - Niet getest: echte telefoons (iOS Safari), schermlezer, donker thema in detail.
 
