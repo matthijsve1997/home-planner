@@ -1,40 +1,38 @@
 # Projectstatus
 
 **Bijgewerkt:** 10-12-2026
-**Huidige fase:** Fase 0 — Discovery en ontwerp: **afgerond en goedgekeurd door de PO (10-12-2026)**, met toevoeging verhuisplanning (B-25).
-**Volgende fase:** Fase 1 — Klikbaar prototype in de echte app-structuur. Plan wordt eerst voorgelegd; bouwen pas na akkoord op dat plan.
+**Huidige fase:** Fase 1 — Klikbaar prototype: **goedgekeurd door de PO (10-12-2026).** Plan Fase 2 ligt ter goedkeuring: [fase-2/PLAN.md](fase-2/PLAN.md).
+**Vorige fase:** Fase 0 — Discovery en ontwerp, goedgekeurd 10-12-2026 (met verhuisplanning, B-25).
 
-## Afgerond
+## Fase 1 — wat er staat
 
-- Ontwikkelcontext geïnventariseerd: GitHub-toegang werkt; Family Planner gevonden (`matthijsve1997/family-planner`, privé) en alleen gelezen; browser- en webonderzoek beschikbaar.
-- Family Planner geïnspecteerd: wat echt gebouwd is en wat herbruikbaar is (TECHNICAL_ARCHITECTURE §1).
-- Concurrentieonderzoek: PLOTT, MijnVerbouwPlanner, RenoTasker, Bouwctrl, RenovMate, Tynko + Dé Opleverapp, HomeZada (COMPETITOR_ANALYSIS).
-- Productspecificatie, gebruikersreizen, informatiearchitectuur, UX-concept met wireframes.
-- Technische architectuur, datamodel, planningsengine, Gantt-strategie, AI-architectuur, beveiliging.
-- Backlog met acceptatiecriteria en roadmap.
+- **Repo-basis** overgenomen uit Family Planner (alleen gekopieerd): Next.js 16.5.1, React 19, Tailwind 4, shadcn/ui, ESLint, Prettier, Vitest, Playwright, CSP en beveiligingsheaders, PWA-basis, CI-workflow. Alle UI-teksten in `src/lib/teksten.ts`.
+- **Planningsengine** (`src/domain/planning`, puur TypeScript): werkkalender met NL-feestdagen en vrije periodes, einde-begin-afhankelijkheden met wachttijd, planningswijzen (automatisch/handmatig/vast), alleen vooruit schuiven, "kan eerder" + naar voren halen, "ook verplaatsen", cycli met pad, conflicten (alle codes uit §4.7), afgeleide status, oorzaakketen en verhuisketen ("Waarom?"). Rekent alleen het impactgebied door.
+- **Schermen** met fictief voorbeeldproject (datums rond vandaag, opgeslagen in de browser): Overzicht (verhuisblok met "Waarom?"), Planning (lijst per week of fase), Tijdlijn (eigen, met slepen), Agenda (lijst), Ruimtes, Assistent (nagebootst, geen AI), Meer, Instellingen (thema, voorbeeld herstellen). Activiteitdetail en impactvoorbeeld als paneel (mobiel: sheet).
+- **Gantt-spike:** SVAR React Gantt getest en afgevallen ten gunste van de eigen tijdlijn (B-26).
 
-## Wat niet geverifieerd kon worden
+## Testresultaten (10-12-2026)
 
-- Geen van de concurrerende apps is hands-on gebruikt (geen accounts aangemaakt); bevindingen komen uit openbare pagina's, helpcentra, release notes en app-stores, met labels [D]/[M]/[A].
-- Tynko: alleen de Google Play-vermelding; klein Pools product.
-- AI-prijzen komen uit de Anthropic-documentatie (cache 03-11-2026) en FP (06-11-2026); opnieuw controleren bij Fase 5.
-- SVAR React Gantt: licentie-indeling MIT/PRO van de prijspagina; compatibiliteit met React 19/Next 16 volgt uit de spike.
-- Supabase Free-limiet van 2 projecten: van supabase.com/pricing. De PO regelt het project zelf (O2).
+- `npm run check`: lint, typecheck en 60 unit-tests groen, waaronder het stukadoorvoorbeeld (precies de keten verschuift, "Tuin bestraten" niet), vaste vloerlegger → conflict, property-test (300 willekeurige grafen: niets buiten het impactgebied verschuift, nooit naar voren, vast nooit), en prestatie: 500 activiteiten / 1.000 afhankelijkheden in ± 5 ms (eis < 50 ms; CI-runner haalde met Temporal 74 ms, daarom rekent de werkkalender nu met dagnummers).
+- `npm run test:e2e`: 22 tests groen op mobiel (390 × 844) en desktop (1440 × 900): alle schermen zonder horizontaal scrollen en zonder consolefouten; uitloop → impactvoorbeeld → annuleren/toepassen; assistent-voorstel afwijzen wijzigt niets; "Waarom?"-keten.
+- Niet getest: echte telefoons (iOS Safari), schermlezer, donker thema in detail.
 
-## Belangrijkste besluiten (voorgesteld)
+## Afwijkingen van het plan
 
-B-05 één activiteitenmodel · B-07 engine schuift alleen vooruit en verplaatst vaste datums nooit stil · B-09/B-10 AI stelt voor via opgeslagen voorstellen, geen schrijf-tools · B-13 Gantt-component alleen voor weergave · B-21 engine vroeg, inkoop/keuzes vóór AI. Volledig: [DECISIONS.md](DECISIONS.md).
+- Detail en impactvoorbeeld openen als paneel zonder eigen URL (IA §3 vraagt `/planning/[id]`). Komt in Fase 3 met de echte data.
+- Agenda is in het prototype een lijst; het maandraster uit FP volgt in Fase 3.
+- Nieuwe records toevoegen (plusknop) kan nog niet; de plusknop opent "Wat is er veranderd?".
 
 ## Open punten
 
-~~O1~~ beantwoord: oplevering al geweest, opleverpunten blijven in Fase 6 · ~~O2~~ beantwoord: PO regelt het Supabase-project vóór Fase 2 · O3 privé repo akkoord: PO maakt een lege repo `home-planner` aan, Claude zet de documenten erin · ~~O4~~ beantwoord: inkoop en keuzes vóór AI · O5 tabbalk · O6 inlogmail · O7 AI-gesprekken bewaren. Details en advies in [DECISIONS.md §3](DECISIONS.md).
+O5 tabbalk (Ruimtes of Agenda; na de test) · O6 inlogmail · O7 AI-gesprekken bewaren · B-27 bevestigen. Details in [DECISIONS.md](DECISIONS.md).
 
 ## Aanbevolen volgende acties
 
-1. Fase 1-plan voorleggen (scope, AC, Gantt-spike) en akkoord afwachten.
-2. Open kleine punten O5–O7 beslissen tijdens/na het prototype.
-3. Optioneel: PLOTT en MijnVerbouwPlanner 15 minuten zelf proberen voor UX-indrukken.
+1. PO keurt het Fase 2-plan goed en regelt Supabase, Vercel en de inlogmail (PLAN §6).
+2. PR 1 samenvoegen naar `main`.
+3. Optioneel: het prototype op telefoon testen en O5 beslissen.
 
 ## Locatie documenten
 
-Privé repository `matthijsve1997/home-planner` (zodra aangemaakt); tot dan de projectbestanden `home-planner/`.
+Privé repository `matthijsve1997/home-planner`.
