@@ -25,12 +25,12 @@
 
 ## Open punten
 
-O5 tabbalk (Ruimtes of Agenda; na de test) · O6 inlogmail · O7 AI-gesprekken bewaren · B-26/B-27 bevestigen. Details in [DECISIONS.md](DECISIONS.md).
+O5 tabbalk (Ruimtes of Agenda; na de test) · O6 inlogmail · O7 AI-gesprekken bewaren · B-27 bevestigen. Details in [DECISIONS.md](DECISIONS.md).
 
 ## Aanbevolen volgende acties
 
 1. PO en partner testen het prototype op telefoon en laptop (zie README "Starten"), met de vragen uit UX_CONCEPT §6.
-2. PO besluit over B-26 (eigen tijdlijn) en O5.
+2. PO besluit over O5 (B-26 eigen tijdlijn is besloten).
 3. Daarna Fase 2-plan: Supabase-project (PO, O2), accounts, RLS en de eerste echte tabellen.
 
 ## Locatie documenten
